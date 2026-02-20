@@ -1,0 +1,49 @@
+Project Specification: LuminaStage – Real-Time Theatre Interaction System
+This specification outlines the development of a production-ready, serverless web application designed for live theatrical environments.
+1. Project Overview
+LuminaStage is a real-time "Second Screen" experience. It allows theatre technicians to control the mobile displays of hundreds of audience members simultaneously via WebSockets, facilitating live polls and synchronized content delivery.
+2. Technical Stack
+Frontend: TypeScript, HTML5, CSS3 (Mobile-first responsive design).
+Backend: Node.js (Runtime), AWS Lambda (Compute).
+Communication: AWS API Gateway WebSocket API.
+Database: AWS DynamoDB (Session state and vote tallies).
+Infrastructure: AWS SAM (Serverless Application Model) or Terraform.
+3. System Architecture & Components
+A. The Controller Interface (Staff)
+Role: The "Source of Truth" for the application state.
+Features:
+Secure login/authentication.
+State toggle: Move audience between "Waiting," "Information," and "Live Voting" slides.
+Real-time telemetry: View number of active connections.
+B. The Audience Interface (Client)
+Role: Low-friction interaction via QR code.
+Features:
+Zero-Install: Pure web-based UI.
+Auto-Sync: UI updates instantly when the Controller pushes a state change.
+Input: Button-based voting logic with visual feedback.
+C. The Stage Display (Main Output)
+Role: Visualisation for the entire auditorium (Projector/LED Wall).
+Features:
+High-fidelity animations (CSS/Canvas).
+Dynamic bar charts or word clouds based on live DynamoDB updates.
+4. Feature Requirements & "Definition of Done"
+Phase 1: Real-Time Core
+Implement WebSocket handshake logic (Connect/Disconnect).
+Create a Broadcast Lambda to push state from Controller to all Clients.
+Handle "Late Arrival" logic: Ensure new connections immediately sync to the current slide.
+Phase 2: Voting & Persistence
+Atomically increment vote counts in DynamoDB to prevent race conditions.
+Prevent double-voting using LocalStorage or Session IDs.
+Phase 3: Reliability & Performance
+Testing:
+Unit tests for Lambda logic via Jest.
+Load testing via Artillery to simulate 100+ concurrent users.
+Edge Cases: Implement heartbeat/keep-alive to prevent AWS API Gateway from dropping idle connections.
+5. Implementation Roadmap (Portfolio Milestones)
+Milestone 1: Git repository setup with Version Control (GitHub) and a basic "Hello World" WebSocket connection.
+Milestone 2: Deployment of Infrastructure via IaC (AWS SAM).
+Milestone 3: UI development for all three views using TypeScript for type-safety.
+Milestone 4: Final Documentation: A detailed README.md featuring a system architecture diagram and a video demo.
+6. Security & Constraints
+Controller Security: Use a simple API Key or AWS Cognito for the Controller route to prevent audience hijacking.
+Latency: Target <200ms for state updates across all devices.

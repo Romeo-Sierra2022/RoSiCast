@@ -1,0 +1,24 @@
+1. Architecture & Backend (AWS/Node.js)
+WebSocket Management: Use AWS API Gateway (WebSocket API) to handle persistent connections between the audience and the controller.
+State Management: Use AWS DynamoDB to store the "current slide" state and vote tallies. It’s perfect for the low-latency requirements of live theatre.
+Serverless Logic: AWS Lambda functions to handle onConnect, onDisconnect, and sendMessage (broadcasting the "move to next slide" command).
+Real-time Broadcasting: Implement a pattern where the Controller sends an action to Lambda, which then updates DynamoDB and broadcasts the new state to all connected Audience and Display clients.
+2. Frontend Development (TS/HTML/CSS)
+Three Distinct Views:
+The Controller: A secure dashboard with "Next/Back" buttons and live vote progress bars.
+The Audience: A mobile-responsive interface optimized for fast loading via QR code (minimal assets).
+The Big Screen: A "clean" view with high-contrast CSS animations for showing vote results to the whole room.
+TypeScript Interfaces: Define strict types for your WebSocket messages (e.g., type Message = { action: 'VOTE' | 'NAVIGATE', payload: any }) to prevent runtime errors.
+3. Reliability & Testing
+Unit Testing: Use Jest to test your Lambda logic (e.g., ensuring a vote increment function handles database errors correctly).
+Load Testing: Since theatre audiences can be large, use a tool like Artillery to simulate 100+ concurrent WebSocket connections.
+Error Handling: Implement "Graceful Reconnection" logic on the frontend so if an audience member's mobile data dips, the app automatically reconnects to the WebSocket.
+4. DevOps & Version Control
+Git Strategy: Use GitHub with a clear branching strategy (e.g., main for stable code, feature/websockets for development).
+Infrastructure as Code (IaC): Use the AWS SAM (Serverless Application Model) or Terraform to define your AWS resources. This allows a recruiter to see that you can deploy an entire stack with one command.
+CI/CD: Set up a GitHub Action to automatically run your tests every time you push code.
+5. Documentation (The "Recruiter Magnet")
+README.md: Include a System Architecture Diagram (use Excalidraw or Lucidchart) showing how data flows from the Controller → AWS → Audience.
+QR Code Demo: Provide a hosted link and a QR code in the README so a hiring manager can open it on their phone immediately.
+Key Challenges Section: Write 2-3 paragraphs on how you solved the "latency" or "state synchronization" problem.
+If you like, I can provide a starter schema for your DynamoDB or a sample TypeScript interface for your WebSocket messaging to get the coding started.
